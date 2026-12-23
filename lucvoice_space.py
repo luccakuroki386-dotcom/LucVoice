@@ -3,13 +3,14 @@
 
 from __future__ import annotations
 
+import spaces
 import os
 import subprocess
 import tempfile
 from pathlib import Path
 
-import gradio as gr
 import torch
+import gradio as gr
 
 ROOT = Path(__file__).resolve().parent
 MAX_UPLOAD_MB = 50
@@ -35,7 +36,9 @@ def duration(path: str) -> float:
     return float(result.stdout.strip())
 
 
+@spaces.GPU(duration=300)
 def convert_song(song, reference, start_seconds, end_seconds, voice_permission, song_permission):
+    """Convert a selected song section to an authorized reference voice and preserve its instrumental."""
     if not voice_permission:
         raise gr.Error("Confirme que tem autorização da pessoa dona da voz de referência.")
     if not song_permission:
@@ -126,7 +129,7 @@ with gr.Blocks(title="LucVoice") as demo:
     gr.Markdown(
         "**Limites do protótipo:** até 50 MB por arquivo e 120 segundos por conversão. "
         "A primeira execução baixa os modelos e pode demorar. GPU é recomendada; CPU pode ser muito lenta. "
-        "Não use vozes sem autorização nem arquivos sem permissão."
+        "O ZeroGPU gratuito tem cota diária limitada. Não use vozes sem autorização nem arquivos sem permissão."
     )
 
 if __name__ == "__main__":
