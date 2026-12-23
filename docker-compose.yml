@@ -1,0 +1,22 @@
+services:
+  lucvoice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "7860:7860"
+    environment:
+      LUCVOICE_API_KEY: ${LUCVOICE_API_KEY:?Set LUCVOICE_API_KEY in your environment}
+    volumes:
+      - lucvoice-model-cache:/opt/lucvoice/cache
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  lucvoice-model-cache:

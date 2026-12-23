@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.env.*
+**/__pycache__
+**/*.pyc
+auth_info
+checkpoints
+outputs
+reconstructed
+separated
+converted
+*.mp3
+*.wav
+*.flac

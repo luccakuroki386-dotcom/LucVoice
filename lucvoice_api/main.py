@@ -32,7 +32,6 @@ def _run(command: list[str], *, cwd: Path = ROOT, timeout: int = 900) -> None:
     except subprocess.TimeoutExpired as exc:
         raise HTTPException(status_code=504, detail="Audio processing timed out. Try a shorter section or a GPU worker.") from exc
     if result.returncode != 0:
-        # Keep the public error concise; full logs stay in the service process logs.
         print("LucVoice command failed:", " ".join(command[:4]), result.stderr[-4000:], file=sys.stderr)
         raise HTTPException(status_code=502, detail="Audio processing failed. Check the service logs and installed model dependencies.")
 
@@ -74,7 +73,14 @@ def _safe_extension(upload: UploadFile) -> str:
 
 @app.get("/health")
 def health() -> dict[str, str]:
-    return {"status": "ok", "service": "LucVoice", "version": "0.1.0"}
+    available = torch.cuda.is_available()
+    return {
+        "status": "ok",
+        "service": "LucVoice",
+        "version": "0.1.0",
+        "device": "cuda" if available else "cpu",
+        "cuda_available": str(available).lower(),
+    }
 
 
 @app.post("/v1/convert-song")
