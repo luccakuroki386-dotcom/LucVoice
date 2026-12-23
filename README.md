@@ -1,3 +1,17 @@
+---
+title: LucVoice
+emoji: 🎙️
+colorFrom: blue
+colorTo: purple
+sdk: gradio
+sdk_version: 5.23.0
+app_file: lucvoice_space.py
+python_version: "3.10"
+short_description: Conversão de voz cantada com instrumental preservado
+startup_duration_timeout: 30m
+pinned: false
+---
+
 # Seed-VC  
 [![Hugging Face](https://img.shields.io/badge/🤗%20Hugging%20Face-Demo-blue)](https://huggingface.co/spaces/Plachta/Seed-VC)  [![arXiv](https://img.shields.io/badge/arXiv-2411.09943-<COLOR>.svg)](https://arxiv.org/abs/2411.09943)
 
