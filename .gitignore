@@ -26,3 +26,6 @@ runs/
 /garbages/
 /flagged/
 /experimental/
+
+# gravação de voz particular
+voz_referencia/
